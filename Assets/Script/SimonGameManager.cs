@@ -474,8 +474,13 @@ public class SimonGameManager : MonoBehaviour
         exitModeSelectionButton.onClick.AddListener(LoadMainScene);
 
         if (replayButton == null)
-            // Keep the help control beside, not underneath, the board's lower labels.
-            replayButton = CreateLearningButton(canvas.transform, "PracticeReplayButton", "Escuchar otra vez", new Vector2(340f, -270f));
+        {
+            // Anchor the replay control at the bottom right, clear of the last beat indicator.
+            replayButton = CreateLearningButton(canvas.transform, "PracticeReplayButton", "Escuchar otra vez", new Vector2(-24f, 145f));
+            RectTransform replayRect = replayButton.GetComponent<RectTransform>();
+            replayRect.anchorMin = replayRect.anchorMax = new Vector2(1f, 0f);
+            replayRect.pivot = new Vector2(1f, 0.5f);
+        }
 
         EnsureRhythmCue(canvas.transform);
     }

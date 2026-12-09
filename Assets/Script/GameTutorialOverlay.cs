@@ -127,7 +127,8 @@ public sealed class GameTutorialOverlay : MonoBehaviour
         boyRect.anchorMin = boyRect.anchorMax = new Vector2(0f, 0f);
         boyRect.pivot = new Vector2(0f, 0f);
         boyRect.anchoredPosition = new Vector2(26f, 16f);
-        float boySize = Mathf.Min(500f, overlayRect.rect.width * 0.42f);
+        // Each animation frame is 256x256: avoid magnifying it until it looks blurry.
+        float boySize = Mathf.Min(240f, overlayRect.rect.width * 0.25f);
         boyRect.sizeDelta = new Vector2(boySize, boySize);
         // The authored clip drives the Image; the frame array remains a fallback
         // for projects that have not generated the controller yet.

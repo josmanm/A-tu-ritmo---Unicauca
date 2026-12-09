@@ -100,7 +100,7 @@ public class CompassGuideView : MonoBehaviour
             return;
 
         if (measureText != null)
-            measureText.text = $"Compas {measureNumber}/{totalMeasures}";
+            measureText.text = $"Compás {measureNumber}/{totalMeasures}";
 
         if (displayedMeasure != measureNumber)
         {
@@ -386,7 +386,7 @@ public class CompassGuideView : MonoBehaviour
             measureRect.anchorMin = new Vector2(0.5f, 0f);
             measureRect.anchorMax = new Vector2(0.5f, 0f);
             measureRect.pivot = new Vector2(0.5f, 0.5f);
-            measureRect.anchoredPosition = new Vector2(0f, -44f);
+            measureRect.anchoredPosition = new Vector2(0f, -40f);
         }
     }
 }
